@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { useProjectStore } from './stores/projectStore';
 import { GenomeScene } from './components/visualization/GenomeScene';
@@ -6,10 +6,40 @@ import { Sidebar } from './components/panels/Sidebar';
 import { DetailPanel } from './components/panels/DetailPanel';
 import { Toolbar } from './components/panels/Toolbar';
 import { WelcomeScreen } from './components/panels/WelcomeScreen';
+import { Onboarding } from './components/panels/Onboarding';
+import { useApiKeyPresent } from './hooks/useTauriApi';
 
 export default function App() {
   const { currentProject } = useProjectStore();
   const [showDetail, setShowDetail] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
+  const [demoChecked, setDemoChecked] = useState(false);
+  const apiKeyPresent = useApiKeyPresent();
+
+  useEffect(() => {
+    const stored = localStorage.getItem('gnomeviz.demoMode');
+    setDemoMode(stored === '1');
+    setDemoChecked(true);
+  }, []);
+
+  const handleEnableDemo = () => {
+    localStorage.setItem('gnomeviz.demoMode', '1');
+    setDemoMode(true);
+  };
+
+  const handleOnboardingComplete = () => {
+    apiKeyPresent.refetch();
+  };
+
+  if (!demoChecked || apiKeyPresent.isLoading) {
+    return <div className="h-full w-full bg-slate-900" />;
+  }
+
+  if (!apiKeyPresent.data && !demoMode) {
+    return (
+      <Onboarding onComplete={handleOnboardingComplete} onEnableDemo={handleEnableDemo} />
+    );
+  }
 
   if (!currentProject) {
     return <WelcomeScreen />;

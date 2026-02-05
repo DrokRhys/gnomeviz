@@ -8,6 +8,7 @@ use tauri::{AppHandle, Manager, State};
 use tauri_plugin_shell::{process::CommandChild, ShellExt};
 
 use super::CommandError;
+use crate::keychain;
 
 /// State for managing the Python sidecar process
 pub struct SidecarState {
@@ -47,7 +48,11 @@ pub async fn start_sidecar(
 
     // Build arguments
     let mut args = vec![];
-    if let Some(key) = api_key {
+    let resolved_key = match api_key {
+        Some(key) => Some(key),
+        None => keychain::get_api_key().map_err(CommandError::Sidecar)?,
+    };
+    if let Some(key) = resolved_key {
         args.push("--api-key".to_string());
         args.push(key);
     }
@@ -118,10 +123,18 @@ pub async fn send_sidecar_request(
     let request_json = serde_json::to_string(&request)
         .map_err(|e| CommandError::Sidecar(format!("Failed to serialize request: {}", e)))?;
 
+    let mut args: Vec<String> = Vec::new();
+    if let Some(key) = keychain::get_api_key().map_err(CommandError::Sidecar)? {
+        args.push("--api-key".to_string());
+        args.push(key);
+    }
+    args.push("--request".to_string());
+    args.push(request_json);
+
     let output = shell
         .sidecar("python_sidecar")
         .map_err(|e| CommandError::Sidecar(e.to_string()))?
-        .args(["--request", &request_json])
+        .args(args)
         .output()
         .await
         .map_err(|e| CommandError::Sidecar(e.to_string()))?;

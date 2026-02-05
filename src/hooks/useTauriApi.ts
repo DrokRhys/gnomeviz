@@ -308,3 +308,38 @@ export function useStopSidecar() {
     },
   });
 }
+
+// API key hooks
+
+export function useApiKeyPresent() {
+  return useQuery({
+    queryKey: ['api-key', 'present'],
+    queryFn: async () => {
+      return invoke<boolean>('get_api_key_present');
+    },
+  });
+}
+
+export function useSetApiKey() {
+  return useMutation({
+    mutationFn: async (key: string) => {
+      return invoke<boolean>('set_api_key', { key });
+    },
+  });
+}
+
+export function useClearApiKey() {
+  return useMutation({
+    mutationFn: async () => {
+      return invoke<boolean>('clear_api_key');
+    },
+  });
+}
+
+export function useVerifyApiKey() {
+  return useMutation({
+    mutationFn: async () => {
+      return invoke<boolean>('verify_api_key');
+    },
+  });
+}
