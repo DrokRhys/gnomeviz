@@ -1,0 +1,10 @@
+# AlphaGenome API client
+alphagenome>=0.1.0
+
+# Utilities
+numpy>=1.24.0
+scipy>=1.10.0
+requests>=2.31.0
+
+# For bundling
+pyinstaller>=6.0.0

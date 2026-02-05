@@ -1,0 +1,50 @@
+{
+  "sidebar": {
+    "filters": {
+      "title": "Filters",
+      "healthScore": "How much this DNA change might matter. Higher means bigger possible impact.",
+      "scoreRange": "Show only changes within this score range.",
+      "chromosomes": "Pick which parts of DNA to show.",
+      "otherFilters": "Extra quick filters to narrow results.",
+      "passOnly": "Show only changes that passed quality checks.",
+      "hasRsId": "Show only changes with a public ID."
+    },
+    "variants": {
+      "title": "A list of specific DNA changes.",
+      "row": "Where the change is located.",
+      "scoreBadge": "Quick impact score at a glance."
+    },
+    "presets": {
+      "title": "Pre-made scoring styles for different goals.",
+      "description": "Changes what the score cares about most."
+    }
+  },
+  "toolbar": {
+    "resetView": "Return the camera to the default position.",
+    "viewMenu": "Show or hide layers in the scene.",
+    "showChromosomes": "Show full chromosomes.",
+    "showGenes": "Show genes.",
+    "showVariants": "Show DNA changes.",
+    "showRegulatory": "Show control regions that affect genes.",
+    "showContactWires": "Show links between distant regions.",
+    "showLabels": "Show names in the scene.",
+    "fps": "Frames per second — higher is smoother.",
+    "settings": "Performance and detail options."
+  },
+  "detail": {
+    "title": "Details for the selected change.",
+    "close": "Close this panel.",
+    "position": "Exact location of the change.",
+    "alleles": "What was there before and what it changed to.",
+    "rsid": "Public ID for this change.",
+    "quality": "How confident the call is.",
+    "filter": "Whether it passed quality checks.",
+    "type": "Type of change (swap, insert, delete…).",
+    "healthScoreTitle": "Overall impact score.",
+    "riskLabel": "Quick risk summary.",
+    "modalityDeltas": "Which biological signals were affected most.",
+    "presetUsed": "Which scoring style was used.",
+    "tracks": "Graphs for different biological signals (coming soon).",
+    "externalLinks": "Open in public databases."
+  }
+}

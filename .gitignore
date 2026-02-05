@@ -1,0 +1,27 @@
+# Node
+node_modules/
+dist/
+.vite/
+
+# Tauri/Rust
+src-tauri/target/
+src-tauri/gen/
+
+# Python
+python_sidecar/__pycache__/
+*.pyc
+
+# Env/config
+.env
+.env.*
+
+# Logs
+*.log
+
+# OS/Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local data
+Attached_data/
