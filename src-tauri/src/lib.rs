@@ -66,6 +66,11 @@ pub fn run() {
             commands::sidecar::start_sidecar,
             commands::sidecar::stop_sidecar,
             commands::sidecar::send_sidecar_request,
+            // API key commands
+            commands::api_key::get_api_key_present,
+            commands::api_key::set_api_key,
+            commands::api_key::clear_api_key,
+            commands::api_key::verify_api_key,
             // Prediction commands
             commands::prediction::get_predictions,
             commands::prediction::request_prediction,

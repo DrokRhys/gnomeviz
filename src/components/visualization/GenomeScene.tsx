@@ -103,7 +103,7 @@ export function GenomeScene() {
       {showContactWires && <ContactWires wires={demoWires} />}
 
       {/* Stats (development only) */}
-      {process.env.NODE_ENV === 'development' && <Stats />}
+      {import.meta.env.DEV && <Stats />}
     </>
   );
 }

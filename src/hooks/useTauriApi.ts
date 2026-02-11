@@ -13,6 +13,27 @@ import type {
   Prediction,
 } from '../types';
 
+const API_KEY_CHECK_TIMEOUT_MS = 4000;
+
+function hasTauriRuntime(): boolean {
+  return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+}
+
+async function invokeWithTimeout<T>(
+  command: string,
+  args: Record<string, unknown> = {},
+  timeoutMs = API_KEY_CHECK_TIMEOUT_MS
+): Promise<T> {
+  const timeout = new Promise<never>((_, reject) => {
+    const id = setTimeout(() => {
+      clearTimeout(id);
+      reject(new Error(`Tauri invoke timeout for command "${command}"`));
+    }, timeoutMs);
+  });
+
+  return Promise.race([invoke<T>(command, args), timeout]);
+}
+
 // Type conversion helpers (snake_case from Rust to camelCase for TS)
 function convertProject(data: any): Project {
   return {
@@ -315,8 +336,18 @@ export function useApiKeyPresent() {
   return useQuery({
     queryKey: ['api-key', 'present'],
     queryFn: async () => {
-      return invoke<boolean>('get_api_key_present');
+      if (!hasTauriRuntime()) {
+        return false;
+      }
+
+      try {
+        return await invokeWithTimeout<boolean>('get_api_key_present');
+      } catch (error) {
+        console.warn('Unable to read API key presence, continuing as missing key.', error);
+        return false;
+      }
     },
+    retry: false,
   });
 }
 
