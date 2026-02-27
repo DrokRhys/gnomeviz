@@ -1,4 +1,0 @@
-  ./run-tauri-dev-x11.sh
-
-npm run dev (browser)
-npm run tauri dev (desktop)
