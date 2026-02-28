@@ -1,50 +1,50 @@
 # GnomeViz
 
-GnomeViz je desktop aplikace (Tauri + React + Rust + Python sidecar) pro vizualizaci genomických dat ve 3D.
+GnomeViz is a desktop application (Tauri + React + Rust + Python sidecar) for 3D genomic data visualization.
 
-## Stav projektu
+## Project Status
 
-Toto je **velmi raná verze (early-stage prototype)**.
+This is a **very early version (early-stage prototype)**.
 
-- API i datové modely se mohou měnit bez zpětné kompatibility.
-- Některé funkce jsou jen částečně implementované.
-- Projekt je určen primárně pro experimentování a vývoj.
+- APIs and data models may change without backward compatibility.
+- Some features are only partially implemented.
+- The project is currently intended mainly for experimentation and development.
 
-## Co aktuálně obsahuje
+## Current Scope
 
 - Tauri desktop shell + React frontend
-- základ 3D scény (Three.js přes React Three Fiber)
-- onboarding panel (včetně API key flow)
-- parsování genomických vstupů na backendu (Rust)
-- Python sidecar (výpočty / pomocné služby)
+- 3D scene foundation (Three.js via React Three Fiber)
+- onboarding panel (including API key flow)
+- backend parsing for genomic inputs (Rust)
+- Python sidecar (computations / helper services)
 
-## Rychlé spuštění (vývoj)
+## Quick Start (Development)
 
-Požadavky:
+Requirements:
 
 - Node.js 18+
 - Rust toolchain
 - Python 3.10+
-- Tauri v2 runtime požadavky pro váš OS
+- Tauri v2 runtime requirements for your OS
 
-Příkazy:
+Commands:
 
 ```bash
 npm install
-npm run dev          # web náhled
-npm run tauri dev    # desktop aplikace
+npm run dev          # web preview
+npm run tauri dev    # desktop app
 ```
 
-Alternativně pro Linux/X11:
+Alternative for Linux/X11:
 
 ```bash
 ./run-tauri-dev-x11.sh
 ```
 
-## Ukázková data
+## Sample Data
 
-Vzorové soubory najdete v adresáři `test_data/`.
+Example files are available in the `test_data/` directory.
 
-## Licence
+## License
 
-Projekt je licencován pod [MIT](./LICENSE).
+This project is licensed under [MIT](./LICENSE).
